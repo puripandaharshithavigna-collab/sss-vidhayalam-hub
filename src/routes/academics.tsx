@@ -68,7 +68,7 @@ function Academics() {
         <section className="section-pad">
           <div className="mx-auto max-w-6xl space-y-16 px-6">
             {stages.map((stage, i) => {
-              const img = stageImages[stage.id];
+              const img = stageImages[stage.id]!;
               return (
                 <div
                   key={stage.id}
