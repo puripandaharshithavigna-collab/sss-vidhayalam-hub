@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { sendContactEnquiry } from "@/lib/contact-submit";
 import { school, stages } from "@/lib/school";
 
 export const Route = createFileRoute("/contact")({
@@ -36,15 +37,30 @@ function Contact() {
   const [phone, setPhone] = useState("");
   const [grade, setGrade] = useState("");
   const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const subject = encodeURIComponent(`Enquiry from ${name || "a parent"}`);
-    const body = encodeURIComponent(
-      `Name: ${name}\nPhone: ${phone}\nClass of interest: ${grade}\n\n${message}`,
-    );
-    window.location.href = `mailto:${school.email}?subject=${subject}&body=${body}`;
-    toast.success("Opening your email app with the enquiry ready to send.");
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      const result = await sendContactEnquiry({
+        name,
+        phone,
+        grade,
+        message,
+        source: "contact-page",
+      });
+      toast.success(result.userMessage);
+      setName("");
+      setPhone("");
+      setGrade("");
+      setMessage("");
+    } catch {
+      toast.error("Could not send enquiry right now. Please try again or call the school office.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -74,7 +90,10 @@ function Contact() {
                 </li>
                 <li className="flex gap-3">
                   <Mail className="mt-0.5 size-5 shrink-0 text-primary" aria-hidden="true" />
-                  <a href={`mailto:${school.email}`} className="break-all font-medium hover:text-primary">
+                  <a
+                    href={`mailto:${school.email}`}
+                    className="break-all font-medium hover:text-primary"
+                  >
                     {school.email}
                   </a>
                 </li>
@@ -149,12 +168,13 @@ function Contact() {
                     placeholder="Tell us what you would like to know"
                   />
                 </div>
-                <Button type="submit" size="lg" className="w-full">
-                  <Send className="mr-1 size-4" /> Send enquiry
+                <Button type="submit" size="lg" className="w-full" disabled={submitting}>
+                  <Send className="mr-1 size-4" />{" "}
+                  {submitting ? "Sending enquiry..." : "Send enquiry"}
                 </Button>
                 <p className="text-xs text-muted-foreground">
-                  This form opens your email app with the details filled in, addressed to the school
-                  office.
+                  Your enquiry is sent directly to the school office and we will get back to you
+                  shortly.
                 </p>
               </form>
             </div>

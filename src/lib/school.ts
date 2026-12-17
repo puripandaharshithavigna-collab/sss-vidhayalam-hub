@@ -4,11 +4,12 @@ export const school = {
   tagline: "Knowledge, character and confidence — since 2011",
   established: 2011,
   email: "suryakala2304@gmail.com",
+  queryGmail: "puripandaharshithavigna@gmail.com",
   phone: "8121161680",
   phoneHref: "tel:+918121161680",
   address: "D.No. 5-43, Gitam University, G. Yendada, Visakhapatnam, Andhra Pradesh 530045",
   mapQuery: "GITAM University, Yendada, Visakhapatnam, Andhra Pradesh 530045",
-  hours: "Monday – Saturday, 8:30 AM – 3:30 PM",
+  hours: "Monday – Saturday, 8:30 AM – 4:00 PM",
 } as const;
 
 export const navLinks = [

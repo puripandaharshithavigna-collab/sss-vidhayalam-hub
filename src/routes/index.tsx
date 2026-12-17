@@ -17,13 +17,12 @@ import { SectionHeading } from "@/components/page-parts";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { school, stages } from "@/lib/school";
-import logo from "@/assets/sss-logo.png.asset.json";
-import campus from "@/assets/campus.jpg";
-import classroom from "@/assets/classroom.jpg";
-import preprimary from "@/assets/preprimary.jpg";
-import lab from "@/assets/lab.jpg";
-import culture from "@/assets/culture.jpg";
-import sports from "@/assets/sports.jpg";
+import logo from "@/assets/sss-logo.jpg";
+import morningAssembly from "@/assets/morning-assembly.jpg";
+import independenceKids from "@/assets/independence-kids.jpg";
+import scienceExhibition from "@/assets/science-exhibition.jpg";
+import janmashtami from "@/assets/janmashtami-celebration.jpg";
+import fieldTrip from "@/assets/field-trip.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -69,17 +68,33 @@ const highlights = [
 ];
 
 const facilities = [
-  { icon: FlaskConical, title: "Science Laboratory", text: "Hands-on physics, chemistry and biology practicals." },
-  { icon: BookOpen, title: "Library & Reading Room", text: "Age-wise books with a dedicated weekly reading period." },
-  { icon: Palette, title: "Art, Music & Dance", text: "Creative periods and an annual day on the school stage." },
-  { icon: Trophy, title: "Sports & Games", text: "Daily play, athletics and inter-house competitions." },
+  {
+    icon: FlaskConical,
+    title: "Science Laboratory",
+    text: "Hands-on physics, chemistry and biology practicals.",
+  },
+  {
+    icon: BookOpen,
+    title: "Library & Reading Room",
+    text: "Age-wise books with a dedicated weekly reading period.",
+  },
+  {
+    icon: Palette,
+    title: "Art, Music & Dance",
+    text: "Creative periods and an annual day on the school stage.",
+  },
+  {
+    icon: Trophy,
+    title: "Sports & Games",
+    text: "Daily play, athletics and inter-house competitions.",
+  },
 ];
 
 const galleryPeek = [
-  { src: classroom, alt: "Primary students in a bright classroom with their teacher" },
-  { src: preprimary, alt: "Pre-primary children learning with colourful blocks" },
-  { src: lab, alt: "High school students using microscopes in the science lab" },
-  { src: culture, alt: "Students performing a classical dance on annual day" },
+  { src: morningAssembly, alt: "Students lined up for the morning assembly on campus" },
+  { src: independenceKids, alt: "Pre-primary children in Independence Day tricolour attire" },
+  { src: scienceExhibition, alt: "Students presenting models at the school science exhibition" },
+  { src: janmashtami, alt: "Students and teachers celebrating Janmashtami on campus" },
 ];
 
 function Home() {
@@ -90,7 +105,7 @@ function Home() {
         {/* Hero */}
         <section className="crest-gradient relative overflow-hidden text-primary-foreground">
           <img
-            src={campus}
+            src={morningAssembly}
             alt=""
             width={1600}
             height={1008}
@@ -142,11 +157,11 @@ function Home() {
             <div className="justify-self-center">
               <div className="rounded-full bg-primary-foreground/95 p-6 shadow-lift">
                 <img
-                  src={logo.url}
+                  src={logo}
                   alt={`${school.name} school crest`}
                   width={240}
                   height={240}
-                  className="size-44 md:size-56"
+                  className="size-44 rounded-full object-cover md:size-56"
                 />
               </div>
             </div>
@@ -170,7 +185,9 @@ function Home() {
                       <item.icon className="size-5" aria-hidden="true" />
                     </span>
                     <h3 className="mt-4 text-base font-bold">{item.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.text}</p>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {item.text}
+                    </p>
                   </CardContent>
                 </Card>
               ))}
@@ -236,24 +253,24 @@ function Home() {
             </div>
             <div className="grid grid-cols-2 gap-4">
               <img
-                src={sports}
-                alt="Students running a race on the school playground"
+                src={morningAssembly}
+                alt="Students gathered for the morning assembly at SSS Vidhayalam"
                 width={1200}
                 height={900}
                 loading="lazy"
                 className="shadow-card col-span-2 h-56 w-full rounded-xl object-cover"
               />
               <img
-                src={lab}
-                alt="Students working with microscopes in the science laboratory"
+                src={scienceExhibition}
+                alt="Students presenting project models at the school exhibition"
                 width={1200}
                 height={900}
                 loading="lazy"
                 className="shadow-card h-40 w-full rounded-xl object-cover"
               />
               <img
-                src={classroom}
-                alt="Smiling students at their desks in class"
+                src={fieldTrip}
+                alt="High school students and teachers on an educational field trip"
                 width={1200}
                 height={900}
                 loading="lazy"

@@ -5,14 +5,13 @@ import { SiteFooter } from "@/components/site-footer";
 import { PageHero } from "@/components/page-parts";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import campus from "@/assets/campus.jpg";
-import classroom from "@/assets/classroom.jpg";
-import preprimary from "@/assets/preprimary.jpg";
-import lab from "@/assets/lab.jpg";
-import sports from "@/assets/sports.jpg";
-import culture from "@/assets/culture.jpg";
-import library from "@/assets/library.jpg";
-import computers from "@/assets/computers.jpg";
+import christmasCelebration from "@/assets/christmas-celebration.jpg";
+import fieldTrip from "@/assets/field-trip.jpg";
+import independenceKids from "@/assets/independence-kids.jpg";
+import janmashtami from "@/assets/janmashtami-celebration.jpg";
+import morningAssembly from "@/assets/morning-assembly.jpg";
+import scienceExhibition from "@/assets/science-exhibition.jpg";
+import teachingStaff from "@/assets/teaching-staff.jpg";
 
 export const Route = createFileRoute("/gallery")({
   head: () => ({
@@ -36,16 +35,51 @@ export const Route = createFileRoute("/gallery")({
 
 type Category = "All" | "Campus" | "Classrooms" | "Activities";
 
-const photos: { src: string; alt: string; caption: string; category: Exclude<Category, "All"> }[] = [
-  { src: campus, alt: "The school building with palm trees and open grounds", caption: "Our campus", category: "Campus" },
-  { src: library, alt: "Students reading books in the school library", caption: "Library & reading room", category: "Campus" },
-  { src: computers, alt: "Students at desktop computers in the computer lab", caption: "Computer laboratory", category: "Campus" },
-  { src: classroom, alt: "Primary students smiling at their desks", caption: "Primary classroom", category: "Classrooms" },
-  { src: preprimary, alt: "Pre-primary children playing with colourful blocks", caption: "Pre-primary activity time", category: "Classrooms" },
-  { src: lab, alt: "High school students using microscopes", caption: "Science practicals", category: "Classrooms" },
-  { src: sports, alt: "Children running a race on the playground", caption: "Sports day", category: "Activities" },
-  { src: culture, alt: "Students performing a classical dance on stage", caption: "Annual day performance", category: "Activities" },
-];
+const photos: { src: string; alt: string; caption: string; category: Exclude<Category, "All"> }[] =
+  [
+    {
+      src: morningAssembly,
+      alt: "Students lined up on campus taking the morning assembly pledge",
+      caption: "Morning assembly & pledge",
+      category: "Campus",
+    },
+    {
+      src: teachingStaff,
+      alt: "Teaching staff and leadership team standing together on campus",
+      caption: "Our teaching staff",
+      category: "Campus",
+    },
+    {
+      src: scienceExhibition,
+      alt: "Students presenting science and craft models at the school exhibition",
+      caption: "Science & project exhibition",
+      category: "Classrooms",
+    },
+    {
+      src: christmasCelebration,
+      alt: "Teachers and students celebrating Christmas in the classroom",
+      caption: "Christmas celebration in class",
+      category: "Classrooms",
+    },
+    {
+      src: independenceKids,
+      alt: "Pre-primary children in tricolour attire for Independence Day celebrations",
+      caption: "Independence Day celebration",
+      category: "Activities",
+    },
+    {
+      src: janmashtami,
+      alt: "Students dressed as Krishna and Radha with teachers for Janmashtami",
+      caption: "Janmashtami celebration",
+      category: "Activities",
+    },
+    {
+      src: fieldTrip,
+      alt: "High school students and teachers visiting a historical site on a field trip",
+      caption: "Educational field trip",
+      category: "Activities",
+    },
+  ];
 
 const categories: Category[] = ["All", "Campus", "Classrooms", "Activities"];
 

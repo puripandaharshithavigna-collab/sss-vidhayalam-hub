@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { Menu, Mail, Phone } from "lucide-react";
 import { useState } from "react";
-import logo from "@/assets/sss-logo.png.asset.json";
+import logo from "@/assets/sss-logo.jpg";
 import { navLinks, school } from "@/lib/school";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -13,12 +13,17 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/95 backdrop-blur">
       <div className="crest-gradient hidden text-primary-foreground md:block">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-2 text-xs">
-          <p className="tracking-wide">Established {school.established} · G. Yendada, Visakhapatnam</p>
+          <p className="tracking-wide">
+            Established {school.established} · G. Yendada, Visakhapatnam
+          </p>
           <div className="flex items-center gap-5">
             <a href={school.phoneHref} className="inline-flex items-center gap-1.5 hover:underline">
               <Phone className="size-3.5" aria-hidden="true" /> {school.phone}
             </a>
-            <a href={`mailto:${school.email}`} className="inline-flex items-center gap-1.5 hover:underline">
+            <a
+              href={`mailto:${school.email}`}
+              className="inline-flex items-center gap-1.5 hover:underline"
+            >
               <Mail className="size-3.5" aria-hidden="true" /> {school.email}
             </a>
           </div>
@@ -27,7 +32,13 @@ export function SiteHeader() {
 
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-3">
         <Link to="/" className="flex items-center gap-3">
-          <img src={logo.url} alt={`${school.name} crest`} width={52} height={52} className="size-13 shrink-0" />
+          <img
+            src={logo}
+            alt={`${school.name} crest`}
+            width={52}
+            height={52}
+            className="size-13 shrink-0 rounded-full object-cover"
+          />
           <span className="leading-tight">
             <span className="block font-display text-base font-bold text-primary sm:text-lg">
               {school.name}

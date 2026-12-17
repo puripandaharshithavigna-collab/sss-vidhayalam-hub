@@ -5,10 +5,10 @@ import { SiteFooter } from "@/components/site-footer";
 import { PageHero, SectionHeading } from "@/components/page-parts";
 import { Card, CardContent } from "@/components/ui/card";
 import { stages } from "@/lib/school";
-import preprimary from "@/assets/preprimary.jpg";
-import classroom from "@/assets/classroom.jpg";
-import lab from "@/assets/lab.jpg";
-import computers from "@/assets/computers.jpg";
+import independenceKids from "@/assets/independence-kids.jpg";
+import morningAssembly from "@/assets/morning-assembly.jpg";
+import scienceExhibition from "@/assets/science-exhibition.jpg";
+import fieldTrip from "@/assets/field-trip.jpg";
 
 export const Route = createFileRoute("/academics")({
   head: () => ({
@@ -31,9 +31,18 @@ export const Route = createFileRoute("/academics")({
 });
 
 const stageImages: Record<string, { src: string; alt: string }> = {
-  "pre-primary": { src: preprimary, alt: "Pre-primary children learning with colourful blocks" },
-  primary: { src: classroom, alt: "Primary students with their class teacher" },
-  "high-school": { src: lab, alt: "High school students in the science laboratory" },
+  "pre-primary": {
+    src: independenceKids,
+    alt: "Pre-primary students dressed for Independence Day celebrations at SSS Vidhayalam",
+  },
+  primary: {
+    src: morningAssembly,
+    alt: "Students lined up in uniform during morning assembly",
+  },
+  "high-school": {
+    src: scienceExhibition,
+    alt: "High school students presenting project models at the school exhibition",
+  },
 };
 
 const approach = [
@@ -134,8 +143,8 @@ function Academics() {
         <section className="section-pad">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2">
             <img
-              src={computers}
-              alt="Students working in the school computer laboratory"
+              src={fieldTrip}
+              alt="Students and teachers on a school educational field trip"
               width={1200}
               height={900}
               loading="lazy"

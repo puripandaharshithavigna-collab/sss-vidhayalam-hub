@@ -5,8 +5,8 @@ import { SiteFooter } from "@/components/site-footer";
 import { PageHero, SectionHeading, Prose } from "@/components/page-parts";
 import { Card, CardContent } from "@/components/ui/card";
 import { school } from "@/lib/school";
-import campus from "@/assets/campus.jpg";
-import library from "@/assets/library.jpg";
+import morningAssembly from "@/assets/morning-assembly.jpg";
+import teachingStaff from "@/assets/teaching-staff.jpg";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -48,9 +48,15 @@ const pillars = [
 
 const milestones = [
   { year: "2011", text: "SSS Vidhayalam opens its doors in G. Yendada with pre-primary classes." },
-  { year: "2014", text: "Primary section completed up to Class 5 with dedicated subject teachers." },
+  {
+    year: "2014",
+    text: "Primary section completed up to Class 5 with dedicated subject teachers.",
+  },
   { year: "2018", text: "High school sections introduced along with science and computer labs." },
-  { year: "Today", text: "A full Nursery to Class 10 school serving families across Yendada and VSP." },
+  {
+    year: "Today",
+    text: "A full Nursery to Class 10 school serving families across Yendada and VSP.",
+  },
 ];
 
 function About() {
@@ -67,15 +73,18 @@ function About() {
         <section className="section-pad">
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 lg:grid-cols-2">
             <img
-              src={campus}
-              alt="The SSS Vidhayalam school building and grounds"
+              src={morningAssembly}
+              alt="Students gathered for morning assembly at the SSS Vidhayalam campus"
               width={1600}
               height={1008}
               loading="lazy"
               className="shadow-card w-full rounded-2xl object-cover"
             />
             <div>
-              <SectionHeading eyebrow="Our story" title="A neighbourhood school with serious academics" />
+              <SectionHeading
+                eyebrow="Our story"
+                title="A neighbourhood school with serious academics"
+              />
               <div className="mt-6">
                 <Prose>
                   <p>
@@ -139,8 +148,8 @@ function About() {
             </div>
             <div>
               <img
-                src={library}
-                alt="Students reading at tables in the school library"
+                src={teachingStaff}
+                alt="The teaching staff and leadership of SSS Vidhayalam"
                 width={1200}
                 height={900}
                 loading="lazy"
